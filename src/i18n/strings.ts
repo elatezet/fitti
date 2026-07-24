@@ -44,8 +44,10 @@ const en = {
   ratioPortrait: '4:5 — Portrait',
   ratioLandscape43: '4:3 — Landscape',
   ratioLandscape32: '3:2 — Landscape',
+  ratioOriginal: 'Original — keep as is',
   ratioAuto: 'Auto-fit batch',
   ratioCustom: 'Custom…',
+  ratioHintOriginal: 'Each image keeps its own aspect ratio — resize and compress only, no padding.',
   ratioHintAuto: 'Picks one ratio that fits the whole batch — no crop, minimal padding.',
   ratioHintStandard: '1:1 is the Shopify product-image standard.',
   customWidthAria: 'Custom width',
@@ -159,8 +161,11 @@ const de: Strings = {
   ratioPortrait: '4:5 — Hochformat',
   ratioLandscape43: '4:3 — Querformat',
   ratioLandscape32: '3:2 — Querformat',
+  ratioOriginal: 'Original – unverändert lassen',
   ratioAuto: 'Auto-Anpassung Batch',
   ratioCustom: 'Benutzerdefiniert…',
+  ratioHintOriginal:
+    'Jedes Bild behält sein eigenes Seitenverhältnis – nur skalieren und komprimieren, kein Padding.',
   ratioHintAuto:
     'Wählt ein Verhältnis, das den ganzen Batch aufnimmt — kein Crop, minimales Padding.',
   ratioHintStandard: '1:1 ist der Shopify-Standard für Produktbilder.',

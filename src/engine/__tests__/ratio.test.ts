@@ -48,4 +48,8 @@ describe('resolveAspect', () => {
   it('resolves auto from the source batch', () => {
     expect(resolveAspect('auto', 1, 1, [0.79, 0.81, 0.8])).toBeCloseTo(0.8);
   });
+
+  it('resolves original to null (per-image aspect)', () => {
+    expect(resolveAspect('original', 1, 1, [0.8, 1.5])).toBeNull();
+  });
 });

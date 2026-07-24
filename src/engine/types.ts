@@ -7,7 +7,7 @@ export const RATIO_PRESETS = {
 } as const;
 
 export type RatioPresetKey = keyof typeof RATIO_PRESETS;
-export type RatioMode = RatioPresetKey | 'custom' | 'auto';
+export type RatioMode = RatioPresetKey | 'custom' | 'auto' | 'original';
 
 export type OutputFormat = 'image/jpeg' | 'image/webp' | 'image/png';
 export type BackgroundMode = 'white' | 'custom' | 'auto';
@@ -75,8 +75,9 @@ export interface ProcessRequest {
   type: 'process';
   jobs: { id: string; name: string; file: File }[];
   settings: Settings;
-  /** Resolved target aspect ratio (w/h) — auto/custom already collapsed. */
-  targetAspect: number;
+  /** Resolved target aspect ratio (w/h) — auto/custom already collapsed.
+   *  null = keep each source's own aspect ratio (no padding). */
+  targetAspect: number | null;
 }
 export interface CancelRequest {
   type: 'cancel';

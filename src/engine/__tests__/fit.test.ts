@@ -49,6 +49,17 @@ describe('computeFit', () => {
     expect(fit.canvasW).toBe(1600);
   });
 
+  it('fills the canvas without padding when the target matches the source aspect', () => {
+    // 'original' ratio mode: targetAspect = srcW / srcH
+    const fit = computeFit(4000, 3000, 4000 / 3000, 2048);
+    expect(fit.canvasW).toBe(2048);
+    expect(fit.canvasH).toBe(1536);
+    expect(fit.drawW).toBe(2048);
+    expect(fit.drawH).toBe(1536);
+    expect(fit.drawX).toBe(0);
+    expect(fit.drawY).toBe(0);
+  });
+
   it('rejects invalid input', () => {
     expect(() => computeFit(0, 100, 1, 100)).toThrow();
     expect(() => computeFit(100, 0, 1, 100)).toThrow();

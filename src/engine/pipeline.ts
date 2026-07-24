@@ -40,12 +40,13 @@ function resolveBackground(settings: Settings, bitmap: ImageBitmap): string {
 export async function processImage(
   job: { id: string; name: string; file: File },
   settings: Settings,
-  targetAspect: number,
+  targetAspect: number | null,
   canvas: OffscreenCanvas,
 ): Promise<WorkerResult> {
   const bitmap = await decodeImage(job.file);
   try {
-    const fit = computeFit(bitmap.width, bitmap.height, targetAspect, settings.maxLongEdge);
+    const aspect = targetAspect ?? bitmap.width / bitmap.height;
+    const fit = computeFit(bitmap.width, bitmap.height, aspect, settings.maxLongEdge);
     canvas.width = fit.canvasW;
     canvas.height = fit.canvasH;
 

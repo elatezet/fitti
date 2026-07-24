@@ -52,13 +52,19 @@ export function autoFitAspect(sourceAspects: number[]): AutoFit {
   return { aspect: median, label: `${median.toFixed(2)} : 1`, snappedTo: null };
 }
 
-/** Collapse a ratio setting to a concrete aspect ratio (w/h). */
+/**
+ * Collapse a ratio setting to a concrete aspect ratio (w/h).
+ * Returns null for 'original': each image keeps its own aspect ratio.
+ */
 export function resolveAspect(
   mode: RatioMode,
   customW: number,
   customH: number,
   sourceAspects: number[],
-): number {
+): number | null {
+  if (mode === 'original') {
+    return null;
+  }
   if (mode === 'custom') {
     return customW > 0 && customH > 0 ? customW / customH : 1;
   }

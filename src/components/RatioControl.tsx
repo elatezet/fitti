@@ -9,11 +9,13 @@ const MODE_KEYS: { value: RatioMode; key: keyof Strings }[] = [
   { value: '4:5', key: 'ratioPortrait' },
   { value: '4:3', key: 'ratioLandscape43' },
   { value: '3:2', key: 'ratioLandscape32' },
+  { value: 'original', key: 'ratioOriginal' },
   { value: 'auto', key: 'ratioAuto' },
   { value: 'custom', key: 'ratioCustom' },
 ];
 
 function hintFor(ratio: RatioMode, t: Strings): string | undefined {
+  if (ratio === 'original') return t.ratioHintOriginal;
   if (ratio === 'auto') return t.ratioHintAuto;
   if (ratio === 'custom') return undefined;
   return t.ratioHintStandard;
