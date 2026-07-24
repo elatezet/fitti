@@ -1,9 +1,11 @@
 import { ImagePlus } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
+import { useT } from '../i18n/useT';
 import { cn } from '../lib/utils';
 import { useStore } from '../store/store';
 
 export function Dropzone({ compact = false }: { compact?: boolean }) {
+  const t = useT();
   const addFiles = useStore((s) => s.addFiles);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -39,7 +41,7 @@ export function Dropzone({ compact = false }: { compact?: boolean }) {
       className={cn(
         'flex cursor-pointer flex-col items-center justify-center rounded-card border-2 border-dashed text-center transition-colors',
         dragging
-          ? 'border-accent bg-orange-50'
+          ? 'border-accent bg-accent/5'
           : 'border-border bg-surface hover:border-accent hover:bg-subtle',
         compact ? 'gap-1 p-4' : 'gap-3 p-12',
       )}
@@ -47,14 +49,9 @@ export function Dropzone({ compact = false }: { compact?: boolean }) {
       <ImagePlus className={cn('text-muted', compact ? 'h-5 w-5' : 'h-10 w-10')} />
       <div>
         <p className={cn('font-medium text-fg', compact ? 'text-sm' : 'text-lg')}>
-          {compact ? 'Add more images' : 'Drop your product images here'}
+          {compact ? t.dropTitleCompact : t.dropTitle}
         </p>
-        {!compact && (
-          <p className="mt-1 text-sm text-muted">
-            or click to browse — JPG, PNG, WebP. Nothing is uploaded, everything runs in your
-            browser.
-          </p>
-        )}
+        {!compact && <p className="mt-1 text-sm text-muted">{t.dropHint}</p>}
       </div>
       <input
         ref={inputRef}

@@ -1,8 +1,10 @@
+import { useT } from '../i18n/useT';
 import { buildFilename } from '../lib/slug';
 import { useStore } from '../store/store';
 import { Field, TextInput } from './ui/controls';
 
 export function FilenameControl() {
+  const t = useT();
   const filenameTemplate = useStore((s) => s.settings.filenameTemplate);
   const filenamePrefix = useStore((s) => s.settings.filenamePrefix);
   const format = useStore((s) => s.settings.format);
@@ -17,18 +19,18 @@ export function FilenameControl() {
   });
 
   return (
-    <Field label="Filename template" hint={`Tokens: {slug} {index} {n}  ·  e.g. ${preview}`}>
+    <Field label={t.filenameLabel} hint={t.filenameHint(preview)}>
       <TextInput
         value={filenameTemplate}
         placeholder="{slug}-{index}"
-        aria-label="Filename template"
+        aria-label={t.filenameTemplateAria}
         onChange={(e) => update({ filenameTemplate: e.target.value })}
       />
       <TextInput
         className="mt-2"
         value={filenamePrefix}
-        placeholder="Optional prefix"
-        aria-label="Filename prefix"
+        placeholder={t.filenamePrefixPlaceholder}
+        aria-label={t.filenamePrefixAria}
         onChange={(e) => update({ filenamePrefix: e.target.value })}
       />
     </Field>

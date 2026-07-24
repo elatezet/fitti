@@ -1,34 +1,37 @@
 import type { RatioMode } from '../engine/types';
+import type { Strings } from '../i18n/strings';
+import { useT } from '../i18n/useT';
 import { useStore } from '../store/store';
 import { Field, Select, TextInput } from './ui/controls';
 
-const MODES: { value: RatioMode; label: string }[] = [
-  { value: '1:1', label: '1:1 — Square' },
-  { value: '4:5', label: '4:5 — Portrait' },
-  { value: '4:3', label: '4:3 — Landscape' },
-  { value: '3:2', label: '3:2 — Landscape' },
-  { value: 'auto', label: 'Auto-fit batch' },
-  { value: 'custom', label: 'Custom…' },
+const MODE_KEYS: { value: RatioMode; key: keyof Strings }[] = [
+  { value: '1:1', key: 'ratioSquare' },
+  { value: '4:5', key: 'ratioPortrait' },
+  { value: '4:3', key: 'ratioLandscape43' },
+  { value: '3:2', key: 'ratioLandscape32' },
+  { value: 'auto', key: 'ratioAuto' },
+  { value: 'custom', key: 'ratioCustom' },
 ];
 
-function hintFor(ratio: RatioMode): string | undefined {
-  if (ratio === 'auto') return 'Picks one ratio that fits the whole batch — no crop, minimal padding.';
+function hintFor(ratio: RatioMode, t: Strings): string | undefined {
+  if (ratio === 'auto') return t.ratioHintAuto;
   if (ratio === 'custom') return undefined;
-  return '1:1 is the Shopify product-image standard.';
+  return t.ratioHintStandard;
 }
 
 export function RatioControl() {
+  const t = useT();
   const ratio = useStore((s) => s.settings.ratio);
   const customW = useStore((s) => s.settings.customW);
   const customH = useStore((s) => s.settings.customH);
   const update = useStore((s) => s.updateSettings);
 
   return (
-    <Field label="Aspect ratio" hint={hintFor(ratio)}>
+    <Field label={t.ratioLabel} hint={hintFor(ratio, t)}>
       <Select value={ratio} onChange={(e) => update({ ratio: e.target.value as RatioMode })}>
-        {MODES.map((mode) => (
+        {MODE_KEYS.map((mode) => (
           <option key={mode.value} value={mode.value}>
-            {mode.label}
+            {t[mode.key] as string}
           </option>
         ))}
       </Select>
@@ -38,7 +41,7 @@ export function RatioControl() {
             type="number"
             min={1}
             value={customW}
-            aria-label="Custom width"
+            aria-label={t.customWidthAria}
             onChange={(e) => update({ customW: Math.max(1, Number(e.target.value) || 1) })}
           />
           <span className="text-muted">:</span>
@@ -46,7 +49,7 @@ export function RatioControl() {
             type="number"
             min={1}
             value={customH}
-            aria-label="Custom height"
+            aria-label={t.customHeightAria}
             onChange={(e) => update({ customH: Math.max(1, Number(e.target.value) || 1) })}
           />
         </div>

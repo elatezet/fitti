@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AppShell } from './components/AppShell';
 import { Dropzone } from './components/Dropzone';
 import { ExportButton } from './components/ExportButton';
@@ -5,16 +6,28 @@ import { ImageGrid } from './components/ImageGrid';
 import { ProcessBar } from './components/ProcessBar';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Button } from './components/ui/button';
+import { useT } from './i18n/useT';
 import { useProcessor } from './hooks/useProcessor';
 import { useStore } from './store/store';
 
 export default function App() {
+  const t = useT();
   const { start, cancel } = useProcessor();
   const sources = useStore((s) => s.sources);
   const results = useStore((s) => s.results);
   const errors = useStore((s) => s.errors);
   const status = useStore((s) => s.status);
   const clearSources = useStore((s) => s.clearSources);
+  const language = useStore((s) => s.language);
+  const theme = useStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
   const count = sources.length;
   const processing = status === 'processing';
@@ -36,20 +49,19 @@ export default function App() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted">
-              {count} image{count === 1 ? '' : 's'}
-              {results.length > 0 && ` · ${results.length} processed`}
+              {t.imageCount(count)}
+              {results.length > 0 && t.processedNote(results.length)}
             </p>
             <Button variant="ghost" size="sm" onClick={clearSources} disabled={processing}>
-              Clear all
+              {t.clearAll}
             </Button>
           </div>
 
           {processing && <ProcessBar onCancel={cancel} />}
 
           {errors.length > 0 && (
-            <div className="rounded-lg border border-danger/30 bg-red-50 p-3 text-xs text-danger">
-              {errors.length} image{errors.length === 1 ? '' : 's'} could not be processed:{' '}
-              {errors.map((e) => e.name).join(', ')}
+            <div className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
+              {t.errorSummary(errors.length, errors.map((e) => e.name).join(', '))}
             </div>
           )}
 
@@ -65,17 +77,12 @@ export default function App() {
             <div className="space-y-2">
               <ExportButton />
               <Button variant="secondary" className="w-full" onClick={start}>
-                Re-process
+                {t.reprocess}
               </Button>
             </div>
           ) : (
-            <Button
-              size="lg"
-              className="w-full"
-              onClick={start}
-              disabled={processing}
-            >
-              {processing ? 'Processing…' : `Process ${count} image${count === 1 ? '' : 's'}`}
+            <Button size="lg" className="w-full" onClick={start} disabled={processing}>
+              {processing ? t.processingShort : t.processButton(count)}
             </Button>
           )}
         </aside>

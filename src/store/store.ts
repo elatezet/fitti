@@ -8,8 +8,18 @@ import {
 } from '../engine/types';
 import { isAcceptedImage, readImageMeta } from '../lib/image-meta';
 import { uid } from '../lib/utils';
+import { getInitialLanguage, type Lang } from '../i18n/strings';
 
 export type ProcessStatus = 'idle' | 'processing' | 'done';
+export type Theme = 'light' | 'dark';
+
+/** Initial theme from the OS preference, defaulting to light. */
+function getInitialTheme(): Theme {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
 
 export interface ProcessError {
   name: string;
@@ -28,6 +38,11 @@ interface FittiState {
   status: ProcessStatus;
   progress: { completed: number; total: number; currentName: string };
   errors: ProcessError[];
+  language: Lang;
+  theme: Theme;
+
+  setLanguage: (language: Lang) => void;
+  toggleTheme: () => void;
 
   addFiles: (files: File[]) => Promise<AddReport>;
   removeSource: (id: string) => void;
@@ -53,6 +68,16 @@ export const useStore = create<FittiState>()(
       status: 'idle',
       progress: { completed: 0, total: 0, currentName: '' },
       errors: [],
+      language: getInitialLanguage(),
+      theme: getInitialTheme(),
+
+      setLanguage(language) {
+        set({ language });
+      },
+
+      toggleTheme() {
+        set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' }));
+      },
 
       async addFiles(files) {
         const existing = new Set(get().sources.map((s) => `${s.name}:${s.size}`));
@@ -140,7 +165,11 @@ export const useStore = create<FittiState>()(
     }),
     {
       name: 'fitti-settings',
-      partialize: (state) => ({ settings: state.settings }),
+      partialize: (state) => ({
+        settings: state.settings,
+        language: state.language,
+        theme: state.theme,
+      }),
     },
   ),
 );

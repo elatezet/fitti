@@ -9,6 +9,24 @@
       content="Fitti — client-side bulk image optimizer for Shopify. Normalize aspect ratios, resize and compress product photos in your browser."
     />
     <title>Fitti — Bulk Image Optimizer for Shopify</title>
+    <script>
+      // Set the theme class before first paint to avoid a flash.
+      (function () {
+        try {
+          var raw = localStorage.getItem('fitti-settings');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && parsed.state ? parsed.state.theme : null;
+          if (theme !== 'dark' && theme !== 'light') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          }
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {
+          /* ignore — fall back to the light default */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,3 +1,4 @@
+import { useT } from '../i18n/useT';
 import { cn } from '../lib/utils';
 import { useStore } from '../store/store';
 import { Field } from './ui/controls';
@@ -5,14 +6,12 @@ import { Field } from './ui/controls';
 const SIZES = [0, 1024, 1600, 2048, 2560, 4096];
 
 export function ResizeControl() {
+  const t = useT();
   const maxLongEdge = useStore((s) => s.settings.maxLongEdge);
   const update = useStore((s) => s.updateSettings);
 
   return (
-    <Field
-      label="Longest edge"
-      hint="Shopify recommends 2048 px. 'Original' keeps the source resolution and only pads."
-    >
+    <Field label={t.longestEdgeLabel} hint={t.resizeHint}>
       <div className="flex flex-wrap gap-1.5">
         {SIZES.map((size) => (
           <button
@@ -26,7 +25,7 @@ export function ResizeControl() {
                 : 'border-border bg-surface text-muted hover:text-fg',
             )}
           >
-            {size === 0 ? 'Original' : `${size}px`}
+            {size === 0 ? t.sizeOriginal : `${size}px`}
           </button>
         ))}
       </div>

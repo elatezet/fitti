@@ -1,8 +1,10 @@
 import type { BackgroundMode } from '../engine/types';
+import { useT } from '../i18n/useT';
 import { useStore } from '../store/store';
 import { Field, SegmentedControl } from './ui/controls';
 
 export function BackgroundControl() {
+  const t = useT();
   const background = useStore((s) => s.settings.background);
   const backgroundColor = useStore((s) => s.settings.backgroundColor);
   const format = useStore((s) => s.settings.format);
@@ -12,17 +14,14 @@ export function BackgroundControl() {
   const alphaCapable = format === 'image/png' || format === 'image/webp';
 
   return (
-    <Field
-      label="Padding background"
-      hint={background === 'auto' ? 'Samples the photo edge so padding blends in.' : undefined}
-    >
+    <Field label={t.bgLabel} hint={background === 'auto' ? t.bgHintAuto : undefined}>
       <SegmentedControl<BackgroundMode>
         value={background}
         onChange={(value) => update({ background: value })}
         options={[
-          { value: 'white', label: 'White' },
-          { value: 'auto', label: 'Auto' },
-          { value: 'custom', label: 'Custom' },
+          { value: 'white', label: t.bgWhite },
+          { value: 'auto', label: t.bgAuto },
+          { value: 'custom', label: t.bgCustom },
         ]}
       />
       {background === 'custom' && (
@@ -30,7 +29,7 @@ export function BackgroundControl() {
           <input
             type="color"
             value={backgroundColor}
-            aria-label="Background colour"
+            aria-label={t.bgColorAria}
             onChange={(e) => update({ backgroundColor: e.target.value })}
             className="h-9 w-12 cursor-pointer rounded-lg border border-border bg-surface"
           />
@@ -45,7 +44,7 @@ export function BackgroundControl() {
             onChange={(e) => update({ preserveTransparency: e.target.checked })}
             className="accent-[var(--color-accent)]"
           />
-          Keep transparency (skip background fill)
+          {t.keepTransparency}
         </label>
       )}
     </Field>

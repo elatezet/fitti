@@ -1,18 +1,18 @@
+import { useT } from '../i18n/useT';
 import { useStore } from '../store/store';
 import { Button } from './ui/button';
 
 export function ProcessBar({ onCancel }: { onCancel: () => void }) {
+  const t = useT();
   const { completed, total, currentName } = useStore((s) => s.progress);
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   return (
     <div className="rounded-card border border-border bg-surface p-4">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-medium text-fg">
-          Processing… {completed}/{total}
-        </span>
+        <span className="font-medium text-fg">{t.processingProgress(completed, total)}</span>
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          Cancel
+          {t.cancel}
         </Button>
       </div>
       <div

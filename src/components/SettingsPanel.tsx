@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react';
+import { useT } from '../i18n/useT';
 import { useStore } from '../store/store';
 import { BackgroundControl } from './BackgroundControl';
 import { FilenameControl } from './FilenameControl';
@@ -8,15 +9,16 @@ import { ResizeControl } from './ResizeControl';
 import { Button } from './ui/button';
 
 export function SettingsPanel() {
+  const t = useT();
   const resetSettings = useStore((s) => s.resetSettings);
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-fg">Settings</h2>
+        <h2 className="text-sm font-semibold text-fg">{t.settingsTitle}</h2>
         <Button variant="ghost" size="sm" onClick={resetSettings}>
           <RotateCcw className="h-3.5 w-3.5" />
-          Reset
+          {t.reset}
         </Button>
       </div>
       <RatioControl />

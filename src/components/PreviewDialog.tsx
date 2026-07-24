@@ -1,4 +1,5 @@
 import type { ProcessedImage, SourceImage } from '../engine/types';
+import { useT } from '../i18n/useT';
 import { formatBytes, sizeDelta } from '../lib/utils';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
@@ -30,25 +31,33 @@ export function PreviewDialog({
   open: boolean;
   onClose: () => void;
 }) {
+  const t = useT();
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       {source && (
         <DialogContent>
           <DialogTitle className="pr-8 text-lg font-semibold text-fg">{source.name}</DialogTitle>
           <DialogDescription className="text-sm text-muted">
-            {result ? 'Source compared with the processed output.' : 'Source image.'}
+            {result ? t.previewCompared : t.previewSourceOnly}
           </DialogDescription>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Panel
               url={source.url}
-              caption={`Source · ${source.width}×${source.height} · ${formatBytes(source.size)}`}
+              caption={t.previewSourceCaption(
+                source.width,
+                source.height,
+                formatBytes(source.size),
+              )}
             />
             {result && (
               <Panel
                 url={result.url}
-                caption={`Output · ${result.width}×${result.height} · ${formatBytes(
-                  result.outputSize,
-                )} (${sizeDelta(result.sourceSize, result.outputSize)})`}
+                caption={t.previewOutputCaption(
+                  result.width,
+                  result.height,
+                  formatBytes(result.outputSize),
+                  sizeDelta(result.sourceSize, result.outputSize),
+                )}
               />
             )}
           </div>
